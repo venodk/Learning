@@ -10,9 +10,24 @@ public class Main {
         result.add(10);
         result.add(1);
 
-        result.stream().sorted().map(x -> x.toString()).forEach(joiner::add);
+        result.stream().sorted().map(Object::toString).forEach(joiner::add);
         String res = joiner.toString();
         System.out.println(res);
+
+        // check sublist modify the stack or not. Also, the list order.
+        Stack<Integer> stack = new Stack<>();
+        stack.add(2);
+        stack.add(30);
+        stack.add(4);
+
+        System.out.println("Stack original size: " + stack.size()); //3
+        var list = stack.subList(0, 3);
+        System.out.println("Stack after size: " + stack.size()); //3
+        list.forEach(x -> System.out.print(x + ", ") ); // 2, 30, 4
+
+        for (Integer i = 0; i < list.size(); i++) {
+            System.out.print(list.get(i) + ", ");  // 2, 30, 4
+        }
     }
 
     public static Integer[] tryWith(final Collection<Integer> numbers) {

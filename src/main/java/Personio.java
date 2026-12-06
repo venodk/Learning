@@ -51,11 +51,12 @@ public class Personio {
         }
 
         private boolean isProductAvailable(Product product) {
-            return store.get(product.id) != null && store.get(product.id).count >= product.count;
+            return store.containsKey(product.id) && store.get(product.id).count >= product.count;
         }
 
         public void updateInventory(long productId, long count) {
-            this.store.put(productId, new Product(productId, count));
+            var inventoryProduct = this.store.computeIfAbsent(productId, k -> new Product(productId, 0));
+            inventoryProduct.count += count;
         }
     }
 

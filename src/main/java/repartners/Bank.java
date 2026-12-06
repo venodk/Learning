@@ -55,6 +55,11 @@ public class Bank {
         Account lock1 = from.compareTo(to) < 0 ? fromAccount : toAccount;
         Account lock2 = from.compareTo(to) < 0 ? toAccount : fromAccount;
 
+        // synchronized Summary
+        //•
+        //Which field is used? No Java field. It's a monitor implemented in the Mark Word of the object's hidden header.
+        //•
+        //What happens inside? A thread attempts to acquire the object's intrinsic lock. The JVM uses a sophisticated, multi-stage process (biased -> lightweight -> heavyweight) to make this as efficient as possible based on the level of contention.
         if (fromAccount.getBalance() >= amount) {
             synchronized (lock1) {
                 synchronized (lock2) {

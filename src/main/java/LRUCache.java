@@ -12,7 +12,7 @@ public class LRUCache<K, V> {
             @Override
             protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {
                 // The anonymous class has access to the outer class's 'capacity' field
-                return size() > LRUCache.this.capacity;
+                return this.size() > LRUCache.this.capacity;
             }
         };
     }

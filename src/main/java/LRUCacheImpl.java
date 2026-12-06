@@ -64,8 +64,8 @@ public class LRUCacheImpl<K, V> {
     }
 
     private static class Entry<K, V> {
-        K key;
-        V val;
+        private final K key;
+        private V val;
         Entry<K, V> before, after;
         public Entry(K key, V val) {
             this.key = key;

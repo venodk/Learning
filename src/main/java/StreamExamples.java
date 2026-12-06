@@ -2,6 +2,7 @@ import java.util.*;
 import java.util.function.BinaryOperator;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 public class StreamExamples {
 
@@ -10,7 +11,7 @@ public class StreamExamples {
         List<Integer> myList = Arrays.asList(10,15,8,49,25,98,32);
         Integer oneList = myList.stream()
                 .sorted(Collections.reverseOrder())
-                .skip(4).limit(1).findFirst().get();
+                .skip(4).limit(1).findFirst().orElseThrow();
 
         List<Employee> employees = new ArrayList<>();
         Employee e1 = new Employee("Ajay",35);
@@ -49,6 +50,13 @@ public class StreamExamples {
         System.out.println(result);
         System.out.println(bb2);
         System.out.println(age);
+
+        /**
+         * Karat interview.
+        * print 1 to 10 using stream. Note: to print space we cannot use System.out::print
+        **/
+        IntStream.rangeClosed(1, 10)
+                .forEach(i -> System.out.print(i + " "));
     }
 
     private record Employee(String name, int age) {}

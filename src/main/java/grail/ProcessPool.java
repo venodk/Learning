@@ -1,5 +1,6 @@
 package grail;
 
+import java.util.BitSet;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -25,7 +26,7 @@ public class ProcessPool {
 
 
     public synchronized int getId() {
-
+        new BitSet(maxProcessId);
         if (nextProcessId <= maxProcessId) {
             pool.add(nextProcessId);
             return nextProcessId++;
