@@ -1,3 +1,5 @@
+package streams;
+
 import java.util.*;
 import java.util.function.BinaryOperator;
 import java.util.function.Function;
